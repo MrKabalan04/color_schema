@@ -1,4 +1,114 @@
+/* Reset */
 html, body {
     margin: 0;
     padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f7f8fa;
+}
+
+/* Header / Form Container */
+.header {
+    max-width: 600px;
+    margin: 30px auto;
+    display: flex;
+    gap: 15px;
+    align-items: center; /* vertical alignment */
+    justify-content: center;
+    padding: 15px 20px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+/* Make color input, select, and button same height */
+#color-input,
+#mode,
+button {
+    height: 40px;
+    font-size: 14px;
+    display: inline-block;
+    vertical-align: middle; /* aligns with color input */
+}
+
+/* Color input styling - perfectly square */
+#color-input {
+    width: 40px; /* match height */
+    padding: 0;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+#color-input::-webkit-color-swatch-wrapper { padding: 0; }
+#color-input::-webkit-color-swatch { border: none; border-radius: 8px; }
+#color-input::-moz-color-swatch { border: none; border-radius: 8px; }
+
+/* Select dropdown styling */
+#mode {
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    background-color: #fff;
+}
+
+/* Button styling */
+button {
+    padding: 0 15px;
+    border-radius: 8px;
+    border: none;
+    background-color: #2196F3;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+button:hover {
+    background-color: #1976D2;
+}
+
+/* Colors display container */
+.colors {
+    display: flex;
+    max-width: 600px;
+    margin: 30px auto 0 auto;
+    gap: 10px;
+}
+
+/* Individual color boxes */
+.color-box {
+    flex: 1;
+    height: 120px;
+    border-radius: 12px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    padding-bottom: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+.color-box:hover {
+    transform: scale(1.05);
+}
+
+/* Responsive: reduce width on small screens */
+@media (max-width: 650px) {
+    .header, .colors {
+        max-width: 90%;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #color-input, #mode, button {
+        width: 100%;
+    }
+
+    .colors {
+        flex-direction: column;
+    }
 }
